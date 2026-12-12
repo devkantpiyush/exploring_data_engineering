@@ -101,7 +101,7 @@ with open("person.json", "w") as f:
     json.dump(person, f,default = show_object)
 
 #but json dont presrve the data typope of python and also not able to recognize if we form our own custom class 
-#so we use a diff serialization technique known as pickling 
+#so we use a diff serialization technique known as pickling,it convert the python object into byte stream 
 import pickle
 
 class Person:
@@ -114,6 +114,26 @@ person = Person("Nitish", 33)
 
 with open("person.pkl", "wb") as f:
     pickle.dump(person, f)
+
+#unpickling 
+with open("person.pkl", "rb") as f:
+    data = pickle.load(f)
+
+print(data.name)
+print(data.age)  
+
+#CSV File handling 
+import pandas as pd
+df = pd.read_csv("students_data.csv")
+print(df) 
+print(df.shape)
+print(df.describe())
+# • Attributes (No brackets): These describe what an object is or store static information about it. 
+# Because the DataFrame already knows its own row and column count, you just look up that value directly.
+# • Examples: df.shape, df.columns, df.dtypes, df.index
+# • Methods (Use brackets ()): These are functions attached to the object that perform an action or calculation. 
+# The brackets tell Python to run the code and let you pass in extra arguments (options) to customize the action.
+# • Examples: df.head(5), df.describe(), df.dropna(), df.read_csv()
 
 
 
