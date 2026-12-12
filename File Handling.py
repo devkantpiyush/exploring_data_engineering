@@ -100,6 +100,21 @@ def show_object(person):
 with open("person.json", "w") as f:
     json.dump(person, f,default = show_object)
 
+#but json dont presrve the data typope of python and also not able to recognize if we form our own custom class 
+#so we use a diff serialization technique known as pickling 
+import pickle
+
+class Person:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+person = Person("Nitish", 33)
+
+with open("person.pkl", "wb") as f:
+    pickle.dump(person, f)
+
 
 
 
