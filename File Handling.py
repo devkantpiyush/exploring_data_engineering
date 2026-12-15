@@ -128,6 +128,7 @@ df = pd.read_csv("students_data.csv")
 print(df) 
 print(df.shape)
 print(df.describe())
+print(df[["name", "marks"]])
 # • Attributes (No brackets): These describe what an object is or store static information about it. 
 # Because the DataFrame already knows its own row and column count, you just look up that value directly.
 # • Examples: df.shape, df.columns, df.dtypes, df.index
