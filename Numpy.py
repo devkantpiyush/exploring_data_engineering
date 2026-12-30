@@ -108,4 +108,4 @@ print(np.random.randint(1, 10, size=5))
 
 arr = np.array([10, 20, 30, 40])
 
-np.save("mydata.npy", arr)
+np.save("mydata.npy", arr) 
